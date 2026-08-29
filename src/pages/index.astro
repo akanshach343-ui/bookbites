@@ -1,10 +1,30 @@
 ---
 import BaseLayout from "./layouts/BaseLayout.astro";
+
+const user= 'mario'; // we can use this inside the component
+//or add an object
+const user1={name:'mario', email: 'mario@bookbites.com'}
+
+//conditional rendering
+const getUser =()=>{
+	return Math.random() <0.5 ? null : {
+		name: 'maria',
+		email: 'maria@bookbites.com'
+	}
+}
+
+const user2= getUser();
 ---
 
 <BaseLayout>
 	<div class="content">
-		<h2>Welcome!</h2>
+		<!-- <h2>Welcome, {user1.name}!</h2>
+		<p>Logged in as: {user1.email}</p> -->
+		<!-- //conditional rendering -->
+		 {user2 && (
+			<h2>Welcome, {user2.name}</h2>
+			<p>Logged in as: {user2.email}</p>
+		 ) }
 		<p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Recusandae doloribus rerum voluptatem dolorem? Illo cumque, sit a dolorum, pariatur, cupiditate eius voluptatem voluptas unde laudantium laboriosam ipsam soluta consequuntur sint.</p>
 		<a href="/books">Take a look at my reviews</a>
 	</div>
